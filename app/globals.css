@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: #0a0a0b;
+    color: #e5e5e7;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    border-color: #26262c;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26262c;
+    border-radius: 6px;
+    border: 2px solid #0a0a0b;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #33333b;
+  }
+}
+
+@layer components {
+  .dot-typing {
+    position: relative;
+    display: inline-flex;
+    gap: 4px;
+  }
+  .dot-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6b6b73;
+    animation: dot-bounce 1.4s infinite ease-in-out both;
+  }
+  .dot-typing span:nth-child(1) {
+    animation-delay: -0.32s;
+  }
+  .dot-typing span:nth-child(2) {
+    animation-delay: -0.16s;
+  }
+  @keyframes dot-bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .markdown-content {
+    line-height: 1.65;
+  }
+  .markdown-content p {
+    margin: 0.5rem 0;
+  }
+  .markdown-content p:first-child {
+    margin-top: 0;
+  }
+  .markdown-content p:last-child {
+    margin-bottom: 0;
+  }
+  .markdown-content h1,
+  .markdown-content h2,
+  .markdown-content h3 {
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+  }
+  .markdown-content h1 { font-size: 1.25rem; }
+  .markdown-content h2 { font-size: 1.125rem; }
+  .markdown-content h3 { font-size: 1rem; }
+  .markdown-content ul,
+  .markdown-content ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+  .markdown-content li {
+    margin: 0.25rem 0;
+  }
+  .markdown-content code {
+    background: #1f1f24;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.875em;
+    border: 1px solid #26262c;
+  }
+  .markdown-content pre {
+    background: #0d0d0f;
+    border: 1px solid #26262c;
+    border-radius: 8px;
+    padding: 0.875rem 1rem;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+  }
+  .markdown-content pre code {
+    background: transparent;
+    padding: 0;
+    border: none;
+    font-size: 0.85em;
+  }
+  .markdown-content a {
+    color: #fb923c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .markdown-content blockquote {
+    border-left: 3px solid #33333b;
+    padding-left: 1rem;
+    margin: 0.5rem 0;
+    color: #a1a1a8;
+  }
+  .markdown-content table {
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.875em;
+  }
+  .markdown-content th,
+  .markdown-content td {
+    border: 1px solid #26262c;
+    padding: 0.4rem 0.75rem;
+    text-align: left;
+  }
+  .markdown-content th {
+    background: #17171a;
+    font-weight: 600;
+  }
+  .markdown-content hr {
+    border: none;
+    border-top: 1px solid #26262c;
+    margin: 1rem 0;
+  }
+}
